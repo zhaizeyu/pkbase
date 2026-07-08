@@ -2,19 +2,26 @@
 
 一个用于搭建个人知识库的 Agent-Native Markdown 模板。
 
-## 用途
+`pkbase` 提供一套通用目录结构和 Agent Skills，用来初始化个人第二大脑知识库。它不绑定具体 Agent，也不绑定 Obsidian、VitePress、Docsify 等展示层，可以用任意 Markdown 编辑器和 Git 工作流维护。
 
-`pkbase` 提供一套通用目录结构、Agent 规则和 Skills，用来初始化个人第二大脑知识库。它不绑定具体 Agent，也不绑定 Obsidian、VitePress、Docsify 等展示层。
+## 适合做什么
 
-## 核心结构
+- 收集网页、PDF、图片、会议记录和临时想法
+- 把原始资料整理成可查询、可链接的 wiki 页面
+- 为 Agent 提供稳定的长期记忆和项目上下文
+- 从已有知识生成博客、PRD、教程、演讲稿等输出
 
-- `00-inbox/`：临时入口
-- `10-sources/`：原始资料
-- `20-wiki/`：结构化知识
-- `30-memory/`：长期记忆
-- `40-agent/`：任务报告、交接、临时记录
-- `50-outputs/`：对外输出
-- `.agents/skills/`：可迁移 Agent Skills
+## 目录结构
+
+```text
+00-inbox/      临时输入
+10-sources/    原始资料
+20-wiki/       结构化知识
+30-memory/     长期记忆
+40-agent/      Agent 工作记录
+50-outputs/    对外输出
+.agents/       Agent Skills
+```
 
 ## 安装
 
@@ -24,15 +31,34 @@
 install.md
 ```
 
-初始化时需要提供目标目录，例如：
+初始化时提供目标目录，例如：
 
 ```text
 /data/obsidian/vaults/main
 ```
 
-## 关键规则
+## 快速开始
 
-- 原始资料默认只放在 `10-sources/`。
-- 整理 wiki 可以直接修改 `20-wiki/`。
-- 不删除、不改写 `10-sources/` 下的原始文件。
-- `20-wiki/` 不保存原文副本，只保存结构化知识、摘要、索引和来源链接。
+1. 把新资料放进 `00-inbox/`。
+2. 让 Agent 整理 inbox，判断资料类型和去向。
+3. 将原始资料归档到 `10-sources/`。
+4. 让 Agent 把资料沉淀到 `20-wiki/`。
+5. 基于 `20-wiki/` 提问、总结、比较或生成输出。
+6. 定期维护 `30-memory/`，保留长期有价值的偏好、决策和项目状态。
+
+## 常用请求
+
+```text
+帮我整理 00-inbox/ 里的新资料
+把 10-sources/ 里的这份资料吸收到 wiki
+基于 wiki 总结一下这个主题
+检查 20-wiki/ 有没有孤立页面或重复页面
+把这个 wiki 页面改写成一篇博客
+整理长期记忆并生成维护报告
+```
+
+## 使用建议
+
+- `10-sources/` 保存原始资料，`20-wiki/` 保存整理后的知识。
+- 知识页面优先使用 Markdown 和双链，便于迁移和长期维护。
+- 对外发布内容放到 `50-outputs/`，避免和知识库内部页面混在一起。
